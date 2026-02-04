@@ -861,8 +861,9 @@ class Slim
      * @param bool       $secure    Indicates that the cookie should only be transmitted over a secure
      *                              HTTPS connection to/from the client
      * @param bool       $httponly  When TRUE the cookie will be made accessible only through the HTTP protocol
+     * @param string     $samesite  The 'SameSite' directive for the cookie
      */
-    public function setCookie($name, $value, $time = null, $path = null, $domain = null, $secure = null, $httponly = null)
+    public function setCookie($name, $value, $time = null, $path = null, $domain = null, $secure = null, $httponly = null, $samesite = null)
     {
         $settings = array(
             'value' => $value,
@@ -872,6 +873,11 @@ class Slim
             'secure' => is_null($secure) ? $this->config('cookies.secure') : $secure,
             'httponly' => is_null($httponly) ? $this->config('cookies.httponly') : $httponly
         );
+
+        if (is_string($samesite)) {
+            $settings['samesite'] = ucfirst(strtolower($samesite));
+        }
+
         $this->response->cookies->set($name, $settings);
     }
 

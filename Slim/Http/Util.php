@@ -306,6 +306,7 @@ class Util
             $expires = '';
             $secure = '';
             $httponly = '';
+            $samesite = '';
             if (isset($value['domain']) && $value['domain']) {
                 $domain = '; domain=' . $value['domain'];
             }
@@ -328,7 +329,10 @@ class Util
             if (isset($value['httponly']) && $value['httponly']) {
                 $httponly = '; HttpOnly';
             }
-            $cookie = sprintf('%s=%s%s', urlencode($name), urlencode((string) $value['value']), $domain . $path . $expires . $secure . $httponly);
+            if (isset($value['samesite']) && $value['samesite'] && in_array($value['samesite'], ['Strict', 'Lax', 'None'])) {
+                $samesite = '; SameSite=' . $value['samesite'];
+            }
+            $cookie = sprintf('%s=%s%s', urlencode($name), urlencode((string) $value['value']), $domain . $path . $expires . $secure . $httponly . $samesite);
         } else {
             $cookie = sprintf('%s=%s', urlencode($name), urlencode((string) $value));
         }

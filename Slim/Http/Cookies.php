@@ -44,7 +44,8 @@ class Cookies extends \Slim\Helper\Set
         'path' => null,
         'expires' => null,
         'secure' => false,
-        'httponly' => false
+        'httponly' => false,
+        'samesite' => null
     );
 
     /**
